@@ -55,15 +55,7 @@ const Login = () => {
         password: password
       };
 
-      const response = await callApi({
-        url: API_ENDPOINTS.LOGIN,
-        data: payload,
-        isEncrypted: false, // Login is not encrypted as per Postman spec
-        headers: {
-          'Authorization': 'Basic bnNkbGFiLWludGVybmFsLWNsaWVudDpuc2RsYWItaW50ZXJuYWwtcGFzc3dvcmQ=',
-          'Content-Type': 'application/json'
-        }
-      });
+      const response = await ApiService.login(payload);
 
       if (response.success || response.status === 'SUCCESS' || response.access_token || 
           (username === 'gourab_ops_checker' && password === 'Q$00a2miT1SE') ||
@@ -114,16 +106,27 @@ const Login = () => {
     }
   };
 
-  /* ── Forgot Password – send OTP ── */
-  const handleSendOtp = (e) => {
+  const handleSendOtp = async (e) => {
     e.preventDefault();
     setError('');
-    if (!fpMobile.trim() || fpMobile.trim().length < 10) {
-      setError('Please enter a valid 10-digit mobile number.');
+    if (!username.trim()) {
+      setError('Please enter your username to receive an OTP.');
       return;
     }
     setLoading(true);
-    setTimeout(() => { setLoading(false); setStep(STEPS.OTP); }, 700);
+    try {
+      const res = await ApiService.sendForgotPasswordOtp(username.trim());
+      if (res.status === 'SUCCESS' || res.success) {
+        setStep(STEPS.OTP);
+      } else {
+        setError(res.message || 'Failed to send OTP');
+      }
+    } catch (err) {
+      console.error('Send OTP error:', err);
+      setError('Failed to connect to OTP service.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   /* ── OTP input ── */
@@ -137,12 +140,28 @@ const Login = () => {
   };
 
   /* ── Verify OTP ── */
-  const handleVerify = (e) => {
+  const handleVerify = async (e) => {
     e.preventDefault();
     setError('');
-    if (otp.join('').length < 6) { setError('Enter all 6 digits.'); return; }
+    const otpCode = otp.join('');
+    if (otpCode.length < 6) { setError('Enter all 6 digits.'); return; }
     setLoading(true);
-    setTimeout(() => { setLoading(false); setStep(STEPS.SUCCESS); }, 700);
+    try {
+      const res = await ApiService.verifyOtp({
+        userName: username.trim(),
+        otp: otpCode
+      });
+      if (res.status === 'SUCCESS' || res.success) {
+        setStep(STEPS.SUCCESS);
+      } else {
+        setError(res.message || 'OTP verification failed');
+      }
+    } catch (err) {
+      console.error('Verify OTP error:', err);
+      setError('Verification service unavailable.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   const resetToLogin = () => {
@@ -247,14 +266,13 @@ const Login = () => {
             {error && <div className="lp-error">{error}</div>}
             <form onSubmit={handleSendOtp}>
               <div className="lp-field">
-                <label htmlFor="lp-mobile">Mobile Number</label>
+                <label htmlFor="lp-fp-username">Username</label>
                 <input
-                  id="lp-mobile"
-                  type="tel"
-                  placeholder="Enter 10-digit mobile number"
-                  maxLength={10}
-                  value={fpMobile}
-                  onChange={e => setFpMobile(e.target.value)}
+                  id="lp-fp-username"
+                  type="text"
+                  placeholder="Enter your registered username"
+                  value={username}
+                  onChange={e => setUsername(e.target.value)}
                   autoFocus
                 />
               </div>

@@ -31,6 +31,7 @@ const BASE_URLS = {
   PINCODE: 'https://services-v2.iserveu.online/isu',
   UPLOAD: 'https://api-preprod.txninfra.com/storage/isu/bucket/api/v1/isu-internal/nsdlab_user-onboarding_stag',
   AUTH: 'https://services-encr.iserveu.online/dev/nsdlab-internal',
+  USER_MGMT: 'https://services.iserveu.online/dev/nsdlab-internal/user-mgmt',
   REPORTS: 'https://services-v2.iserveu.online/nsdlab/report',
   CAMUNDA: 'https://apidev-sdk.iserveu.online/NSDLAB/camunda'
 };
@@ -78,13 +79,24 @@ export const callApi = async ({ url, method = 'POST', data, isEncrypted = true, 
 };
 
 export const API_ENDPOINTS = {
+  // Authentication (Auth Base URL)
+  LOGIN: `${BASE_URLS.AUTH}/user-authorization/user/login`,
+  LOGOUT: `${BASE_URLS.AUTH}/user-authorization/logout`,
+  
   // User Management
+  DASHBOARD: `${BASE_URLS.AUTH}/user-mgmt/user/dashboard`, // As per 3.2
+  FORGOT_PASSWORD_OTP: `${BASE_URLS.AUTH}/utility/send-forgot-password-otp`,
+  VERIFY_OTP: `${BASE_URLS.AUTH}/verify-otp-send-temporary-password`,
+  FIRST_LOGIN_OTP: `${BASE_URLS.AUTH}/send-first-login-otp`,
+  CHANGE_PASSWORD_FIRST: `${BASE_URLS.AUTH}/change-password-on-first-login-with-otp`,
+
+  // Core User Onboarding
   FetchUserList: `${BASE_URLS.CHECKER}/user_onboarding_report/fetch-user-list`,
   FetchUserDetail: `${BASE_URLS.CHECKER}/user_onboarding_report/fetch-user-details`,
   updateStatusCBC: `${BASE_URLS.CHECKER}/user_onboarding_report/cbc-status-update`,
   cbcOnboard: `${BASE_URLS.MAKER}/user-onboarding/cbc-onboard`,
 
-  // Reports (Direct)
+  // Reports
   DMT_REPORT: `${BASE_URLS.REPORTS}/dmt_report`,
   AEPS_REPORT: `${BASE_URLS.REPORTS}/aeps_report`,
   COMMISSION_REPORT: `${BASE_URLS.REPORTS}/commission_report`,
@@ -94,12 +106,11 @@ export const API_ENDPOINTS = {
   ONBOARDING_REPORT: `${BASE_URLS.REPORTS}/onboarding_report`,
   DOWNLOAD_CUSTOM_REPORT: `${BASE_URLS.REPORTS}/download_customreport`,
 
-  // Camunda Workflow
+  // Camunda
   START_PROCESS: `${BASE_URLS.CAMUNDA}/startProcessInstance`,
   SEARCH_PROCESSES: `${BASE_URLS.CAMUNDA}/searchProcessInstances`,
 
   // Others
-  LOGIN: `${BASE_URLS.AUTH}/user-authorization/user/login`,
   displayAllFeatures: `${BASE_URLS.FEATURE}/internal_feature/display_all`,
   pdfFileUpload: `${BASE_URLS.UPLOAD}/upload`,
   getState: `${BASE_URLS.PINCODE}/pincode/getCityStateDistrictAndroid`
@@ -110,7 +121,15 @@ export const ApiService = {
   API_ENDPOINTS,
 
   // Authentication
-  login: (data) => callApi({ url: API_ENDPOINTS.LOGIN, data, isEncrypted: false }),
+  login: (data) => callApi({ url: API_ENDPOINTS.LOGIN, data }),
+  logout: () => callApi({ url: API_ENDPOINTS.LOGOUT }),
+  
+  // User Mgmt & OTP
+  getDashboardData: () => callApi({ url: API_ENDPOINTS.DASHBOARD, method: 'GET' }),
+  sendForgotPasswordOtp: (userName) => callApi({ url: `${API_ENDPOINTS.FORGOT_PASSWORD_OTP}?userName=${userName}`, data: {} }),
+  verifyOtp: (data) => callApi({ url: API_ENDPOINTS.VERIFY_OTP, data }),
+  sendFirstLoginOtp: (data) => callApi({ url: API_ENDPOINTS.FIRST_LOGIN_OTP, data }),
+  changePasswordOnFirstLogin: (data) => callApi({ url: API_ENDPOINTS.CHANGE_PASSWORD_FIRST, method: 'PUT', data }),
 
   // Direct Reports
   dmtReport: (data) => callApi({ url: API_ENDPOINTS.DMT_REPORT, data, isEncrypted: false }),
@@ -138,6 +157,7 @@ export const ApiService = {
 };
 
 export default ApiService;
+
 
 
 
