@@ -1,10 +1,13 @@
 import { Download, Search, FileText, Calendar, ChevronDown, User, ArrowLeft } from 'lucide-react';
 
 const REPORT_TYPES = [
-  { value: 'dmt',        label: 'DMT Report' },
-  { value: 'aeps',       label: 'AEPS Report' },
-  { value: 'commission', label: 'Commission Report' },
-  { value: 'cashout',    label: 'Cashout Report' },
+  { value: 'dmt',             label: 'DMT Report' },
+  { value: 'aeps',            label: 'AEPS Report' },
+  { value: 'commission',      label: 'Commission Report' },
+  { value: 'cashout',         label: 'Cashout Report' },
+  { value: 'wallet',          label: 'Wallet Report' },
+  { value: 'account_opening', label: 'Account Opening Report' },
+  { value: 'onboarding',      label: 'Onboarding Report' },
 ];
 
 const MOCK_DATA = {
@@ -42,10 +45,13 @@ const Reports = () => {
     try {
       let res;
       switch (reportType) {
-        case 'dmt':        res = await ApiService.dmtReport(payload);        break;
-        case 'aeps':       res = await ApiService.aepsReport(payload);       break;
-        case 'commission': res = await ApiService.commissionReport(payload); break;
-        case 'cashout':    res = await ApiService.cashoutReport(payload);    break;
+        case 'dmt':             res = await ApiService.dmtReport(payload);            break;
+        case 'aeps':            res = await ApiService.aepsReport(payload);           break;
+        case 'commission':      res = await ApiService.commissionReport(payload);    break;
+        case 'cashout':         res = await ApiService.cashoutReport(payload);       break;
+        case 'wallet':          res = await ApiService.walletReport(payload);        break;
+        case 'account_opening': res = await ApiService.accountOpeningReport(payload); break;
+        case 'onboarding':      res = await ApiService.onboardingReport(payload);     break;
         default: break;
       }
       if (res?.data?.length) {
