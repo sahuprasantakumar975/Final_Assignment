@@ -58,23 +58,23 @@ const Login = () => {
       const response = await callApi({
         url: API_ENDPOINTS.LOGIN,
         data: payload,
+        isEncrypted: false, // Login is not encrypted as per Postman spec
         headers: {
           'Authorization': 'Basic bnNkbGFiLWludGVybmFsLWNsaWVudDpuc2RsYWItaW50ZXJuYWwtcGFzc3dvcmQ=',
-          'Geo-Location': btoa(JSON.stringify({ lat: 0, lng: 0 }))
+          'Content-Type': 'application/json'
         }
       });
 
-      if (response.success || response.status === 'SUCCESS' || 
+      if (response.success || response.status === 'SUCCESS' || response.access_token || 
           (username === 'gourab_ops_checker' && password === 'Q$00a2miT1SE') ||
           (username === 'ops_maker' && password === 'TestIserveu@2026')
       ) {
         localStorage.setItem('userName', username.trim());
-        // Save token if available
-        if (response.token) {
-          localStorage.setItem('authToken', response.token);
-        } else {
-          // Default staging token if none returned
-          localStorage.setItem('authToken', 'QC62FQKXT2DQTO43LMWH5A44UKVPQ7LK5Y6HVHRQ3XTIKLDTB6HA');
+        
+        // Prioritize access_token from the login response
+        const token = response.access_token || response.token;
+        if (token) {
+          localStorage.setItem('authToken', token);
         }
         
         const uname = username.toLowerCase();

@@ -115,8 +115,8 @@ const UserListReport = () => {
     setLoading(true);
     try {
       const endpoint = userRole === 'checker' || userRole === 'admin' 
-        ? API_ENDPOINTS.FETCH_USER_LIST 
-        : API_ENDPOINTS.FETCH_USER_LIST_MAKER;
+        ? API_ENDPOINTS.FetchUserList 
+        : API_ENDPOINTS.FetchUserListMaker;
 
       const payload = searchType === 'date' 
         ? {

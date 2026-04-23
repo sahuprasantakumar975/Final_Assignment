@@ -26,9 +26,9 @@ const ActionModal = ({ type, onClose, onConfirm, username, role }) => {
     if (!remarks.trim()) return alert('Please enter remarks');
     setLoading(true);
     try {
-      let endpoint = API_ENDPOINTS.UPDATE_STATUS_CBC;
-      if (role === 'CBC Maker') endpoint = API_ENDPOINTS.UPDATE_STATUS_CBC_MAKER;
-      else if (role === 'Agent' || role === 'Retailer') endpoint = API_ENDPOINTS.UPDATE_STATUS_AGENT;
+      let endpoint = API_ENDPOINTS.updateStatusCBC;
+      if (role === 'CBC Maker') endpoint = API_ENDPOINTS.updateStatusCBCMaker;
+      else if (role === 'Agent' || role === 'Retailer') endpoint = API_ENDPOINTS.updateStatusAgent;
 
       const response = await callApi({
         url: endpoint,
@@ -116,7 +116,7 @@ const CheckerDashboard = () => {
     setLoading(true);
     try {
       const response = await callApi({
-        url: API_ENDPOINTS.FETCH_USER_LIST,
+        url: API_ENDPOINTS.FetchUserList,
         data: {
           status: 'PENDING',
           username: userName,
