@@ -32,7 +32,7 @@ const MakerDashboard = () => {
         endDate:   filters.endDate   || new Date().toISOString().split('T')[0],
         role:      filters.role,
       };
-      const res = await ApiService.fetchUserListMaker(payload);
+      const res = await ApiService.fetchUserList(payload);
       setUsers(res?.data || []);
     } catch {
       setError('API unavailable – showing demo data.');

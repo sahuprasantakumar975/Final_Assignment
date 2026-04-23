@@ -114,10 +114,7 @@ const UserListReport = () => {
   const fetchData = async () => {
     setLoading(true);
     try {
-      const endpoint = userRole === 'checker' || userRole === 'admin' 
-        ? API_ENDPOINTS.FetchUserList 
-        : API_ENDPOINTS.FetchUserListMaker;
-
+      const endpoint = API_ENDPOINTS.FETCH_USER_LIST;
       const payload = searchType === 'date' 
         ? {
             status: filters.status,

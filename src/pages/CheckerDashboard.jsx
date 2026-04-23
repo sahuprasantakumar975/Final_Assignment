@@ -116,7 +116,7 @@ const CheckerDashboard = () => {
     setLoading(true);
     try {
       const response = await callApi({
-        url: API_ENDPOINTS.FetchUserList,
+        url: API_ENDPOINTS.FETCH_USER_LIST,
         data: {
           status: 'PENDING',
           username: userName,
