@@ -32,7 +32,7 @@ const BASE_URLS = {
   UPLOAD: 'https://api-preprod.txninfra.com/storage/isu/bucket/api/v1/isu-internal/nsdlab_user-onboarding_stag',
   AUTH: 'https://services-encr.iserveu.online/dev/nsdlab-internal',
   USER_MGMT: 'https://services.iserveu.online/dev/nsdlab-internal/user-mgmt',
-  REPORTS: 'https://services-v2.iserveu.online/nsdlab/report',
+  REPORTS: 'http://bankpratinidhiuat.nsdlbank.co.in/NSDLAB/report',
   CAMUNDA: 'https://apidev-sdk.iserveu.online/NSDLAB/camunda'
 };
 
@@ -79,12 +79,12 @@ export const callApi = async ({ url, method = 'POST', data, isEncrypted = true, 
 };
 
 export const API_ENDPOINTS = {
-  // Authentication (Auth Base URL)
+  // Authentication
   LOGIN: `${BASE_URLS.AUTH}/user-authorization/user/login`,
   LOGOUT: `${BASE_URLS.AUTH}/user-authorization/logout`,
   
   // User Management
-  DASHBOARD: `${BASE_URLS.AUTH}/user-mgmt/user/dashboard`, // As per 3.2
+  DASHBOARD: `${BASE_URLS.AUTH}/user-mgmt/user/dashboard`,
   FORGOT_PASSWORD_OTP: `${BASE_URLS.AUTH}/utility/send-forgot-password-otp`,
   VERIFY_OTP: `${BASE_URLS.AUTH}/verify-otp-send-temporary-password`,
   FIRST_LOGIN_OTP: `${BASE_URLS.AUTH}/send-first-login-otp`,
@@ -96,15 +96,15 @@ export const API_ENDPOINTS = {
   updateStatusCBC: `${BASE_URLS.CHECKER}/user_onboarding_report/cbc-status-update`,
   cbcOnboard: `${BASE_URLS.MAKER}/user-onboarding/cbc-onboard`,
 
-  // Reports
+  // Reports (UAT)
   DMT_REPORT: `${BASE_URLS.REPORTS}/dmt_report`,
   AEPS_REPORT: `${BASE_URLS.REPORTS}/aeps_report`,
   COMMISSION_REPORT: `${BASE_URLS.REPORTS}/commission_report`,
   CASHOUT_REPORT: `${BASE_URLS.REPORTS}/cashout_report`,
   WALLET_REPORT: `${BASE_URLS.REPORTS}/wallet_report`,
-  ACCOUNT_OPENING_REPORT: `${BASE_URLS.REPORTS}/account_opening_report`,
-  ONBOARDING_REPORT: `${BASE_URLS.REPORTS}/onboarding_report`,
+  CHECK_QUERY_STATUS: `${BASE_URLS.REPORTS}/check_query_status`,
   DOWNLOAD_CUSTOM_REPORT: `${BASE_URLS.REPORTS}/download_customreport`,
+  REFUND_PENDING_REPORT: `${BASE_URLS.REPORTS}/pending_refund`,
 
   // Camunda
   START_PROCESS: `${BASE_URLS.CAMUNDA}/startProcessInstance`,
@@ -124,22 +124,22 @@ export const ApiService = {
   login: (data) => callApi({ url: API_ENDPOINTS.LOGIN, data }),
   logout: () => callApi({ url: API_ENDPOINTS.LOGOUT }),
   
-  // User Mgmt & OTP
+  // User Mgmt
   getDashboardData: () => callApi({ url: API_ENDPOINTS.DASHBOARD, method: 'GET' }),
   sendForgotPasswordOtp: (userName) => callApi({ url: `${API_ENDPOINTS.FORGOT_PASSWORD_OTP}?userName=${userName}`, data: {} }),
   verifyOtp: (data) => callApi({ url: API_ENDPOINTS.VERIFY_OTP, data }),
   sendFirstLoginOtp: (data) => callApi({ url: API_ENDPOINTS.FIRST_LOGIN_OTP, data }),
   changePasswordOnFirstLogin: (data) => callApi({ url: API_ENDPOINTS.CHANGE_PASSWORD_FIRST, method: 'PUT', data }),
 
-  // Direct Reports
+  // UAT Reports
   dmtReport: (data) => callApi({ url: API_ENDPOINTS.DMT_REPORT, data, isEncrypted: false }),
   aepsReport: (data) => callApi({ url: API_ENDPOINTS.AEPS_REPORT, data, isEncrypted: false }),
   commissionReport: (data) => callApi({ url: API_ENDPOINTS.COMMISSION_REPORT, data, isEncrypted: false }),
   cashoutReport: (data) => callApi({ url: API_ENDPOINTS.CASHOUT_REPORT, data, isEncrypted: false }),
   walletReport: (data) => callApi({ url: API_ENDPOINTS.WALLET_REPORT, data, isEncrypted: false }),
-  accountOpeningReport: (data) => callApi({ url: API_ENDPOINTS.ACCOUNT_OPENING_REPORT, data, isEncrypted: false }),
-  onboardingReport: (data) => callApi({ url: API_ENDPOINTS.ONBOARDING_REPORT, data, isEncrypted: false }),
+  checkQueryStatus: (requestId) => callApi({ url: API_ENDPOINTS.CHECK_QUERY_STATUS, data: { requestid: requestId }, isEncrypted: false }),
   downloadCustomReport: (requestId) => callApi({ url: API_ENDPOINTS.DOWNLOAD_CUSTOM_REPORT, data: { requestid: requestId }, isEncrypted: false }),
+  refundPendingReport: (data) => callApi({ url: API_ENDPOINTS.REFUND_PENDING_REPORT, data, isEncrypted: false }),
 
   // Camunda Workflow
   startProcess: (data) => callApi({ url: API_ENDPOINTS.START_PROCESS, data }),
@@ -157,6 +157,7 @@ export const ApiService = {
 };
 
 export default ApiService;
+
 
 
 
