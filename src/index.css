@@ -1186,8 +1186,16 @@ tr:hover td { background-color: #FDF8F8; }
    CALENDAR & DATE INPUT STYLING
 ================================ */
 input[type="date"]::-webkit-calendar-picker-indicator {
-  display: none;
-  -webkit-appearance: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: auto;
+  height: auto;
+  color: transparent;
+  background: transparent;
+  cursor: pointer;
 }
 
 input[type="date"] {
