@@ -1182,3 +1182,49 @@ tr:hover td { background-color: #FDF8F8; }
 
 .lp-footer span:hover { color: #555; text-decoration: underline; }
 
+/* ================================
+   CALENDAR & DATE INPUT STYLING
+================================ */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  display: none;
+  -webkit-appearance: none;
+}
+
+input[type="date"] {
+  position: relative;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background: transparent;
+  width: 100%;
+}
+
+.date-range-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #e5e7eb;
+  borderRadius: 4px;
+  padding: 0 12px;
+  height: 42px;
+  background-color: #fff;
+  width: auto;
+  min-width: 340px;
+  transition: border-color 0.2s;
+}
+
+.date-range-container:focus-within {
+  border-color: #8b0000;
+  box-shadow: 0 0 0 2px rgba(139, 0, 0, 0.05);
+}
+
+.date-range-input {
+  border: none;
+  outline: none;
+  font-size: 0.85rem;
+  color: #374151;
+  flex: 1;
+  width: 110px;
+  font-family: inherit;
+  cursor: pointer;
+}

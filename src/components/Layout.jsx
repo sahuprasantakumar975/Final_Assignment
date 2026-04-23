@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Outlet, NavLink, useNavigate } from 'react-router-dom';
 import { 
-  LayoutDashboard, 
+  Gauge,
   Users, 
   FileText, 
   LogOut, 
@@ -43,7 +43,7 @@ const Layout = () => {
 
         <nav className="sidebar-menu">
           <NavLink to="/dashboard" className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}>
-            <LayoutDashboard size={18} />
+            <Gauge size={18} />
             <span>Dashboard</span>
           </NavLink>
 

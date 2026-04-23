@@ -247,21 +247,21 @@ const UserListReport = () => {
               <Search size={14} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#d1d5db' }} />
               <input type="text" placeholder="Search here" style={{ width: '100%', padding: '0.6rem 0.6rem 0.6rem 2.2rem', border: '1px solid #e5e7eb', borderRadius: '4px', fontSize: '0.8rem', height: '42px', outline: 'none' }} />
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', border: '1px solid #e5e7eb', borderRadius: '4px', padding: '0 10px', height: '42px', backgroundColor: '#fff', width: '320px' }}>
+            <div className="date-range-container" style={{ width: '320px' }}>
               <input 
                 type="date" 
+                className="date-range-input"
                 value={dateRange.start}
                 onChange={(e) => setDateRange({...dateRange, start: e.target.value})}
-                style={{ border: 'none', outline: 'none', fontSize: '0.75rem', color: '#4b5563', flex: 1 }} 
               />
-              <span style={{ color: '#9ca3af' }}>&rarr;</span>
+              <span style={{ color: '#9ca3af', fontWeight: 500 }}>&rarr;</span>
               <input 
                 type="date" 
+                className="date-range-input"
                 value={dateRange.end}
                 onChange={(e) => setDateRange({...dateRange, end: e.target.value})}
-                style={{ border: 'none', outline: 'none', fontSize: '0.75rem', color: '#4b5563', flex: 1 }} 
               />
-              <Calendar size={16} style={{ color: '#9ca3af' }} />
+              <Calendar size={18} style={{ color: '#8b0000', marginLeft: '4px' }} />
             </div>
             <CustomDropdown label="User Type" options={USER_TYPES} width="160px" value={filters.userType} onChange={(v) => setFilters({...filters, userType: v})} />
             <CustomDropdown label="Status" options={STATUS_OPTIONS} width="140px" value={filters.status} onChange={(v) => setFilters({...filters, status: v})} />

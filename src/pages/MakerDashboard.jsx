@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ApiService } from '../utils/api';
-import { Plus, Search, CheckCircle, XCircle, Clock, RefreshCw } from 'lucide-react';
+import { Plus, Search, CheckCircle, XCircle, Clock, RefreshCw, Calendar } from 'lucide-react';
 
 const MOCK_USERS = [
   { username: 'cbc_new_01', role: 'CBC',     status: 'PENDING',  date: '2024-05-15' },
@@ -106,15 +106,23 @@ const MakerDashboard = () => {
             <option value="Retailer">Retailer</option>
           </select>
         </div>
-        <div className="form-group">
+        <div className="form-group" style={{ position: 'relative' }}>
           <label>Start Date</label>
-          <input type="date" value={filters.startDate}
-            onChange={e => setFilters(f => ({ ...f, startDate: e.target.value }))} />
+          <div style={{ position: 'relative' }}>
+            <input type="date" className="date-range-input" value={filters.startDate}
+              onChange={e => setFilters(f => ({ ...f, startDate: e.target.value }))} 
+              style={{ border: '1px solid #e5e7eb', borderRadius: '4px', padding: '0.5rem 2rem 0.5rem 0.75rem', height: '42px', width: '100%' }} />
+            <Calendar size={14} style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', color: '#9ca3af', pointerEvents: 'none' }} />
+          </div>
         </div>
-        <div className="form-group">
+        <div className="form-group" style={{ position: 'relative' }}>
           <label>End Date</label>
-          <input type="date" value={filters.endDate}
-            onChange={e => setFilters(f => ({ ...f, endDate: e.target.value }))} />
+          <div style={{ position: 'relative' }}>
+            <input type="date" className="date-range-input" value={filters.endDate}
+              onChange={e => setFilters(f => ({ ...f, endDate: e.target.value }))} 
+              style={{ border: '1px solid #e5e7eb', borderRadius: '4px', padding: '0.5rem 2rem 0.5rem 0.75rem', height: '42px', width: '100%' }} />
+            <Calendar size={14} style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', color: '#9ca3af', pointerEvents: 'none' }} />
+          </div>
         </div>
         <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-end' }}>
           <button type="submit" className="btn btn-primary"><Search size={15}/> Search</button>
